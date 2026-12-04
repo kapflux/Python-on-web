@@ -1,0 +1,27 @@
+{% extends 'tours/base.html' %}
+
+{% block title %}Регистрация — ОРБИТА{% endblock %}
+{% block page %}register{% endblock %}
+
+{% block content %}
+<p class="hint">Пароль хешируется автоматически · логин и почта проверяются на занятость</p>
+<h1>Регистрация</h1>
+
+<form class="form" method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    {% for field in form %}
+    <label class="field">
+        <span>{{ field.label }}</span>
+        {{ field }}
+        {% if field.help_text %}<small class="help-text">{{ field.help_text|safe }}</small>{% endif %}
+        {{ field.errors }}
+    </label>
+    {% endfor %}
+
+    <button class="btn" type="submit">Создать аккаунт</button>
+</form>
+
+<p>Уже зарегистрированы? <a href="{% url 'login' %}">Войти</a></p>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'tours/base.html' %}
+
+{% block title %}Личный кабинет — ОРБИТА{% endblock %}
+{% block page %}profile{% endblock %}
+
+{% block content %}
+<h1>Кабинет {{ user.username }}</h1>
+<p class="lead">Почта: {{ user.email }}. Дата регистрации: {{ user.date_joined|date:"d.m.Y" }}.</p>
+
+<div class="tour-info">
+    <h2>Хранение пароля</h2>
+    <p>Пароль в базе хранится только в виде хеша, в открытом виде его нет. Первые символы записи из базы: {{ user.password|slice:":40" }}…</p>
+</div>
+
+<h2>Мои заявки</h2>
+
+{% if bookings %}
+<div class="cards">
+    {% for booking in bookings %}
+    <article class="card">
+        <h3>{{ booking.tour.title }}</h3>
+        <p>Позывной: {{ booking.callsign }}</p>
+        <p>Пассажиров: {{ booking.seats }}</p>
+        <p class="price">Итого: {{ booking.total_price }} руб.</p>
+        <p>Создана: {{ booking.created_at|date:"d.m.Y H:i" }}</p>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p>Заявок пока нет. <a href="{% url 'tour_list' %}">Выбрать тур</a></p>
+{% endif %}
+{% endblock %}

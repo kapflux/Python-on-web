@@ -1,0 +1,33 @@
+{% extends 'tours/base.html' %}
+
+{% block title %}ОРБИТА — билет в космос{% endblock %}
+{% block page %}home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="hint">Курсор ведёт корабль · стрелки дают тягу · пробел — прыжок</p>
+    <h1>Билет в космос<br>от 12 000 000 руб.</h1>
+    <p class="lead">Агентство ОРБИТА отправляет туристов на орбиту, к Луне и к Марсу. Выберите рейс и оставьте заявку прямо на сайте.</p>
+
+    <div class="stage">
+        <div class="rocket" id="rocket">🚀</div>
+    </div>
+
+    <a class="btn" href="{% url 'tour_list' %}">Выбрать тур</a>
+</section>
+
+<section>
+    <h2>Ближайшие рейсы</h2>
+    <div class="cards">
+        {% for tour in tours %}
+        <article class="card">
+            <h3><a href="{{ tour.get_absolute_url }}">{{ tour.title }}</a></h3>
+            <p>{{ tour.short_description }}</p>
+            <p class="price">{{ tour.price }} руб.</p>
+        </article>
+        {% empty %}
+        <p>Активных туров пока нет. Добавьте их через админку.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

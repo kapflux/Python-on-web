@@ -1,0 +1,31 @@
+{% extends 'tours/base.html' %}
+
+{% block title %}Туры — ОРБИТА{% endblock %}
+{% block page %}tours{% endblock %}
+
+{% block content %}
+<p class="hint">Наведите курсор — карточка наклонится · стрелки — выбор · Enter — перейти к туру</p>
+<h1>Три маршрута</h1>
+
+<div class="tour-grid">
+    {% for tour in tours %}
+    <article class="tour-card{% if forloop.first %} is-active{% endif %}"
+             data-url="{{ tour.get_absolute_url }}"
+             data-title="{{ tour.title }}"
+             data-price="{{ tour.price }}"
+             data-days="{{ tour.duration }}"
+             data-g="{{ tour.g_force }}">
+        <h2>{{ tour.title }}</h2>
+        <p>{{ tour.short_description }}</p>
+        <span class="tag">{{ tour.duration }} · {{ tour.price }} руб.</span>
+    </article>
+    {% empty %}
+    <p>Туров пока нет.</p>
+    {% endfor %}
+</div>
+
+<section class="tour-info" id="tourInfo">
+    <h2 id="tourInfoTitle">Выберите тур</h2>
+    <p id="tourInfoText">Нажмите Enter или кликните по карточке, чтобы открыть страницу тура.</p>
+</section>
+{% endblock %}

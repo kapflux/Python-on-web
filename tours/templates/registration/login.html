@@ -1,0 +1,29 @@
+{% extends 'tours/base.html' %}
+
+{% block title %}Вход — ОРБИТА{% endblock %}
+{% block page %}login{% endblock %}
+
+{% block content %}
+<h1>Вход</h1>
+
+<form class="form" method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <label class="field">
+        <span>Логин</span>
+        {{ form.username }}
+        {{ form.username.errors }}
+    </label>
+
+    <label class="field">
+        <span>Пароль</span>
+        {{ form.password }}
+        {{ form.password.errors }}
+    </label>
+
+    <button class="btn" type="submit">Войти</button>
+</form>
+
+<p>Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+{% endblock %}

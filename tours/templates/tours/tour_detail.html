@@ -1,0 +1,28 @@
+{% extends 'tours/base.html' %}
+
+{% block title %}{{ tour.title }} — ОРБИТА{% endblock %}
+{% block page %}detail{% endblock %}
+
+{% block content %}
+<p class="hint">Клик по странице даёт вспышку · пробел подсвечивает кнопку</p>
+<h1>{{ tour.title }}</h1>
+<p class="lead">{{ tour.short_description }}</p>
+
+<div class="tour-info pop">
+    <h2>Характеристики</h2>
+    <p>Длительность: {{ tour.duration }}</p>
+    <p>Перегрузки: до {{ tour.g_force }}</p>
+    <p>Стоимость: {{ tour.price }} руб. за место</p>
+</div>
+
+<section>
+    <h2>Описание</h2>
+    <p>{{ tour.description|linebreaks }}</p>
+</section>
+
+{% if user.is_authenticated %}
+<a class="btn" id="mainBtn" href="{% url 'booking' tour.slug %}">Оставить заявку</a>
+{% else %}
+<a class="btn" id="mainBtn" href="{% url 'login' %}?next={% url 'booking' tour.slug %}">Войти и оставить заявку</a>
+{% endif %}
+{% endblock %}

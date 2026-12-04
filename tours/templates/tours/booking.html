@@ -1,0 +1,44 @@
+{% extends 'tours/base.html' %}
+
+{% block title %}Заявка — {{ tour.title }}{% endblock %}
+{% block page %}booking{% endblock %}
+
+{% block content %}
+<p class="hint">Ctrl + Enter — отправить · стрелки в поле «пассажиры» меняют число</p>
+<h1>Заявка: {{ tour.title }}</h1>
+<p class="lead">Заполняет {{ user.username }}{% if user.email %}, почта {{ user.email }}{% endif %}.</p>
+
+<form class="form" id="bookingForm" method="post" novalidate>
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    <label class="field">
+        <span>{{ form.callsign.label }}</span>
+        {{ form.callsign }}
+        {{ form.callsign.errors }}
+    </label>
+
+    <p class="callsign" id="callsignPreview">Позывной: —</p>
+
+    <label class="field">
+        <span>{{ form.seats.label }}</span>
+        {{ form.seats }}
+        {{ form.seats.errors }}
+    </label>
+
+    <p class="seats" id="seatsOut">1 пассажир</p>
+
+    <label class="field">
+        <span>{{ form.comment.label }}</span>
+        {{ form.comment }}
+        {{ form.comment.errors }}
+    </label>
+
+    <p class="total">Итого: <strong id="totalOut">{{ tour.price }}</strong> руб.</p>
+
+    <button class="btn" type="submit">Отправить заявку</button>
+</form>
+{% endblock %}
+
+{% block page_scripts %}{% endblock %}
